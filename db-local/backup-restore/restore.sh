@@ -12,9 +12,9 @@ fi
 
 echo "Restoring database..."
 
-cat "$BACKUP_FILE" | docker exec -i postgres psql \
-    -U postgres \
-    hotel_db
+cat "$BACKUP_FILE" | docker exec -i hotel-bookings-db psql \
+    -U appadmin \
+    appdb
 
 echo "----------------------------------------"
 echo "Database restored successfully."
