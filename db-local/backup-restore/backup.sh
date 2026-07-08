@@ -9,9 +9,9 @@ mkdir -p "$BACKUP_DIR"
 
 echo "Creating database backup..."
 
-docker exec postgres pg_dump \
-    -U postgres \
-    hotel_db > "$BACKUP_FILE"
+docker exec hotel-bookings-db pg_dump \
+    -U appadmin \
+    appdb > "$BACKUP_FILE"
 
 echo "----------------------------------------"
 echo "Backup completed successfully."
